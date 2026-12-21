@@ -1,0 +1,31 @@
+
+/**
+ * Chatio utility helpers
+ */
+
+export function normalizeMessage(message) {
+  return String(message ?? "").trim().replace(/\s+/g, " ");
+}
+
+export function formatMessageTime(value) {
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "";
+  }
+
+  return new Intl.DateTimeFormat(undefined, {
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}
+
+export function getDisplayInitials(name) {
+  return String(name ?? "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("");
+}
